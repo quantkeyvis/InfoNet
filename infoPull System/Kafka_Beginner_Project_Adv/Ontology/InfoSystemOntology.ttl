@@ -1,0 +1,45 @@
+### =================================================================
+### 1. PREFIX DECLARATIONS
+### =================================================================
+@prefix ex:        <http://example.org/> .
+@prefix owl:     <http://w3.org> .
+@prefix rdf:     <http://w3.org> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org> .
+
+### =================================================================
+### 2. ONTOLOGY DECLARATION (The root metadata block)
+### =================================================================
+<http://example.org> a owl:Ontology ;
+    dc:title "Example Enterprise Ontology" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "An ontology mapping core definitions and business rules." ;
+    
+    # Optional: If you need to import external vocabularies (like FOAF)
+    owl:imports <http://xmlns.com> .
+
+ex:composedOf rdf:type owl:ObjectProperty;
+	rdfs:comment "class must have ALL composedOf components to be condisdered an instance of the class";
+
+ex:elementOf rdf:type owl:ObjectProperty;
+
+ex:elementOf owl:inverseOf ex:composedOf;
+ex:composedOf owl:inverseOf ex:elementOf;
+
+ex:hosted rdf:type owl:ObjectProperty;
+    rdf:Domain ex:Source;
+    rdf:Range ex:Content;
+    rdfs:comment "class object property is a business and legal type of entity";
+    .
+
+ex:created rdf:type owl:ObjectProperty;
+    rdf:Domain ex:Entity;
+    rdf:Range ex:Content;
+    rdfs:comment "class object property is a business and legal type of entity";
+    .
+
+ex:owned rdf:type owl:ObjectProperty;
+    rdf:Domain ex:Entity;
+    rdf:Range ex:Source, ex:HW, ex:SW, ex:Content, ex:NGO;
+    rdfs:comment "class object property is a business and legal type of entity";

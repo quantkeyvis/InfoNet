@@ -1,0 +1,19 @@
+To Do - for info pull:
+-Create Kafka Systems Map
+-Test auto docker creation
+-Test auto kafka config
+-Convert ontologies into turtle file
+	-make sure to include relationship rules - shacl files
+	-Mini Ontologies that are completed or left to do:
+		-EnvironmentOntology - Done
+		-FunctionsOntology - Done
+		-InfoTypesOntology - Done (may need to update viz)
+		-DataTrxfOntology need acquisition finished
+		-QualitativeRelsOntology needs starting and completing
+	
+	
+-Collect possible parameters and connect them with ontologys in SKOS format
+-Verify Ontology labels fit in neo4j
+-Set up data cleaning and analysis pipelines format for automated deployment through simple graph commands
+-Finish ontology connections to uppers
+-Finish Purpose ontology

@@ -1,0 +1,92 @@
+### =================================================================
+### 1. PREFIX DECLARATIONS
+### =================================================================
+@prefix ex:        <http://example.org/> .
+@prefix owl:     <http://w3.org> .
+@prefix rdf:     <http://w3.org> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org> .
+@prefix cstm:    <http://InfoSystemOntology.org/> .
+@prefix ev:    <http://EnvironmantOntology.org/> .
+
+### =================================================================
+### 2. ONTOLOGY DECLARATION (The root metadata block)
+### =================================================================
+<http://dds.org> a owl:Ontology ;
+    dc:title "Example Enterprise Data Trxfer Ontology" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "An ontology mapping core definitions and data transfer rules." ;
+    
+    # Optional: If you need to import external vocabularies (like FOAF)
+    owl:imports <http://xmlns.com> .
+
+ex:DataTrxf  rdf:Type owl:Class;
+    rdfs:label "Data Transfers";
+    .
+    #SKOS add-on here
+
+
+
+ex:InternalTrxf rdf:Type owl:Class;
+    rdf:subClassOf ex:DataTrxf;
+    rdfs:hasProperty ex:AcquisitionType;
+    rdfs:hasProperty ex:Format;
+    rdfs:hasProperty ex:RequestType;
+    rdfs:label "Internal Data Transfer Class";
+    .
+
+ex:ExternalTrxf rdf:Type owl:Class;
+    rdf:subClassOf ex:DataTrxf;
+    rdfs:hasProperty ex:AcquisitionType;
+    rdfs:label "External Data Transfer Class";
+    .
+
+ex:FuncOrtTrxf rdf:Type owl:Class;
+    rdf:subClassOf ex:DataTrxf;
+    rdfs:hasProperty ex:Displacement int;
+    rdfs:hasProperty ex:OrderBy;
+    rdfs:hasProperty ex:DataType;
+    rdfs:label "Class of Orientation into Functions";
+    .
+
+ex:RequestType rdf:isInstanceOf ex:Request;
+    .
+
+ex:Request a owl:Class:
+    .
+
+ex:Pull rdf:subClassOf ex:Request;
+    .
+
+ex:Push rdf:subClassOf ex:Request;
+    .
+
+
+
+ex:OrderBy rdf:isInstanceOf ex:Order;
+    .
+
+ex:Order a owl:Class:
+    .
+
+
+ex:Ascend rdf:subClassOf ex:Order;
+    .
+
+
+ex:Descend rdf:subClassOf ex:Order;
+    .
+
+ex:AcquisitionType rdf:isInstanceOf ex:Acquisition;
+.
+
+
+ex:Acquisition a owl:Class;
+    .
+
+ex:Select rdf:subClassOf ex:Acquisition;
+ex:Search rdf:subClassOf ex:Acquisition;
+ex:TimeDate
+ex:IDs
+ex:ColumnValue

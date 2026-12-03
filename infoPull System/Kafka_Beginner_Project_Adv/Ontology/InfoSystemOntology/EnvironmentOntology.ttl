@@ -1,0 +1,117 @@
+### =================================================================
+### 1. PREFIX DECLARATIONS
+### =================================================================
+@prefix ex:        <http://example.org/> .
+@prefix owl:     <http://w3.org> .
+@prefix rdf:     <http://w3.org> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org> .
+@prefix cstm:    <http://InfoSystemOntology.org/> .
+
+### =================================================================
+### 2. ONTOLOGY DECLARATION (The root metadata block)
+### =================================================================
+<http://gist.org> a owl:Ontology ;
+    dc:title "Example Gist Ontology" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "An ontology mapping core definitions and computer rules." ;
+    
+    # Optional: If you need to import external vocabularies (like FOAF)
+    owl:imports <http://xmlns.com> .
+
+ex:Env  rdf:Type owl:Class;
+    cstm:composedOf ex:HW;
+    cstm:composedOf ex:SW;
+    rdfs:label "Computer Environment";
+    .
+    #SKOS add-on here
+
+ex:SW  rdf:Type owl:Class;
+    #cstm:elementOf ex:Env;
+    rdfs:label "Software";
+    .
+    #SKOS add-on here
+    #SHACL add-on here
+
+ex:CPT rdf:Type owl:Class;
+    cstm:composedOf ex:HW;
+    rdfs:label "Compiler Tools";
+    .
+    #SKOS add-on here
+
+ex:HW  rdf:Type owl:Class;
+    #cstm:elementOf ex:Env;
+    rdfs:label "Hardware";
+    cstm:composedOf ex:HardDrive;
+    cstm:composedOf ex:Graphics;
+    cstm:composedOf ex:RAM;
+    cstm:composedOf ex:Processor;
+    cstm:composedOf ex:Ports;
+    cstm:composedOf ex:Power;
+    .
+    #SKOS add-on here
+    #SHACL add-on here
+
+ex:SoftLang rdf:Type owl:Class;
+    rdfs:label "Software Languages";
+    .
+    #SKOS add-on here
+
+ex:Program rdf:Type owl:Class;
+    cstm:composedOf ex:Code;
+    cstm:composedOf ex:CPT;
+    cstm:elementOf ex:SW;
+    rdfs:label "Software Program";
+    .
+    #SKOS add-on here
+
+ex:OS rdf:Type owl:Class;
+    rdf:subClassOf ex:Program;
+    rdfs:label "Operating System"
+    .
+    #SKOS add-on here
+
+ex:App rdf:Type owl:Class;
+    rdf:subClassOf ex:Program;
+    rdfs:label "Software Application";
+    .
+    #SKOS add-on here
+
+ex:Code rdf:Type owl:Class;
+    cstm:composedOf ex:SoftLang;
+    #cstm:composedOf ex:Transformer;
+    #cstm:composedOf ex:Info;
+    rdfs:label "Computer Code";
+    .
+    #SKOS add-on here
+
+ex:HardDrive rdf:Type owl:Class;
+    rdfs:label "Hard Drive";
+    #SKOS add-on here
+    .
+
+ex:Graphics rdf:Type owl:Class;
+    rdfs:label "Graphics Processor/Card";
+    #SKOS add-on here
+    .
+
+ex:RAM rdf:Type owl:Class;
+    rdfs:label "Computer RAM";
+    #SKOS add-on here
+    .
+
+ex:Processor rdf:Type owl:Class;
+    rdfs:label "Processor Board";
+    #SKOS add-on here
+    .
+
+ex:Ports rdf:Type owl:Class;
+    rdfs:label "Computer Hardware Ports";
+    #SKOS add-on here
+    .
+
+ex:Power rdf:Type owl:Class;
+    rdfs:label "Computer Power Supply";
+    #SKOS add-on here
+    .

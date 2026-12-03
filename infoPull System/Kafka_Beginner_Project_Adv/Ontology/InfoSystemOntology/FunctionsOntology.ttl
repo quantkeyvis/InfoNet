@@ -1,0 +1,45 @@
+### =================================================================
+### 1. PREFIX DECLARATIONS
+### =================================================================
+@prefix ex:        <http://example.org/> .
+@prefix owl:     <http://w3.org> .
+@prefix rdf:     <http://w3.org> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org> .
+@prefix cstm:    <http://InfoSystemOntology.org/> .
+@prefix ev:    <http://EnvironmantOntology.org/> .
+
+### =================================================================
+### 2. ONTOLOGY DECLARATION (The root metadata block)
+### =================================================================
+<http://maths.org> a owl:Ontology ;
+    dc:title "Example Enterprise Math Ontology" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "An ontology mapping core definitions and math rules." ;
+    
+    # Optional: If you need to import external vocabularies (like FOAF)
+    owl:imports <http://xmlns.com> .
+
+ex:Functs  rdf:Type owl:Class;
+    cstm:composedOf ex:Transformer;
+    cstm:composedOf ex:Outputs;
+    cstm:composedOf ex:Inputs;
+    rdfs:label "Functions";
+    .
+    #SKOS add-on here
+
+ex:Transformer rdf:Type owl:Class;
+    rdfs:label "Transformer Class";
+    .
+
+ex:Inputs rdf:Type owl:Class;
+    rdfs:label "Inputs into the function";
+    .
+
+ex:Outputs rdf:Type owl:Class;
+    rdfs:label "Outputs from the function";
+    .
+ev:Code cstm:composedOf ex:Transformer;
+    .
+

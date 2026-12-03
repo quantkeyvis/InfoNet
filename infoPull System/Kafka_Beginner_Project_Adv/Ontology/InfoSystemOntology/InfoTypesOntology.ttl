@@ -1,0 +1,119 @@
+### =================================================================
+### 1. PREFIX DECLARATIONS
+### =================================================================
+@prefix ex:        <http://example.org/> .
+@prefix owl:     <http://w3.org> .
+@prefix rdf:     <http://w3.org> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org> .
+@prefix cstm:    <http://InfoSystemOntology.org/> .
+@prefix ev:    <http://EnvironmantOntology.org/> .
+
+### =================================================================
+### 2. ONTOLOGY DECLARATION (The root metadata block)
+### =================================================================
+<http://dds.org> a owl:Ontology ;
+    dc:title "Example Enterprise Information Ontology" ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "An ontology mapping core definitions and deweydecimal rules." ;
+    
+    # Optional: If you need to import external vocabularies (like FOAF)
+    owl:imports <http://xmlns.com> .
+
+ex:Content  rdf:Type owl:Class;
+    rdfs:hasProperty ex:Address string;
+    rdfs:hasProperty ex:AccessType;
+    rdfs:label "Content holding Information of some kind";
+    .
+    #Add isinstanceOf DeweyDecimial Class here
+    #SKOS add-on here
+    #SHACL has inverse created relationship
+
+ex:Source rdf:Type owl:Class;
+    rdfs:label "";
+    rdfs:hasProperty ex:DataType;
+    rdfs:hasProperty ex:MediumType;
+    rdfs:hasProperty ex:RegionType;
+    cstm:hosted ex:Content;
+    rdfs:label "Source";
+    .
+    #SKOS add-on here
+    #SHACL has inverse owned relationship
+
+
+ex:Access rdf:Type owl:Class;
+    .
+
+ex:Public rdf:subClassOf ex:Access;
+    rdfs:label "Public";
+    rdfs:comment "Freely open to the public";
+    .
+
+ex:Private rdf:subClassOf ex:Access;
+    rdfs:label "Private";
+    rdfs:comment "Not available for anyone who didnt get explicit direct permission";
+    .
+
+ex:Paid rdf:subClassOf ex:Access;
+    rdfs:label "Paid";
+    rdfs:comment "Open to those who pay the right amount to the right person";
+    .
+
+ex:AccessType rdf:isInstanceOf ex:Access;
+    .
+
+ex:Entity rdf:Type owl:Class;
+    rdfs:label "Entity";
+    rdfs:comment "Any Range of Being";
+    .
+
+ex:Gov rdf:subClassOf ex:Entity;
+    rdfs:label "Government";
+    rdfs:comment "Any group of 'things' that can be apart of the government";
+    .
+
+ex:Human rdf:subClassOf ex:Entity;
+    rdfs:label "Human";
+    rdfs:comment "Homo Sapien";
+    .
+
+ex:Ai rdf:subClassOf ex:Entity;
+    rdfs:label "Ai";
+    rdfs:comment "Artificial/Constructed/Synthetic Being Or... A system that is able to learn";
+    .
+
+ex:NGO rdf:subClassOf ex:Entity;
+    rdfs:label "NGO";
+    rdfs:comment "Non Governmental Organization";
+    .
+
+ex:Unknown rdf:subClassOf ex:Entity;
+    rdfs:label "Unknown";
+    rdfs:comment "Unknown or Uncertain";
+    .
+
+ex:bizOrg rdf:subClassOf ex:NGO;
+    rdfs:label "Biz";
+    rdfs:comment "Organizations based on business or commerce";
+    .
+
+ex:nonProfOrg rdf:subClassOf ex:NGO;
+    rdfs:label "NonProfit";
+    rdfs:comment "Organizations NOT based on business or commerce, and NOT a Government";
+    .
+
+
+
+
+ex:DataType rdf:isInstanceOf ex:DataForm;
+    .
+    #Link to data tpes ontology, or enumerate data types options later
+
+ex:MediumType rdf:isInstanceOf ex:MediumForm;
+    .
+    #Link to 'medium' related ontology, or enumerate options later
+
+ex:RegionType rdf:isInstanceOf ex:Region;
+    .
+    #Link to region ontology, or enumerate region options later

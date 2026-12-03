@@ -1,0 +1,9 @@
+Purpose List:
+
+data cleaning
+data re-formating
+update check
+traffic coordination
+comparison
+tracibility
+
