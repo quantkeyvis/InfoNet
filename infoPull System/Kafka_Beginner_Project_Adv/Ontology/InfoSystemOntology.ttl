@@ -18,28 +18,37 @@
     
     # Optional: If you need to import external vocabularies (like FOAF)
     owl:imports <http://xmlns.com> .
-
+ex:Has rdf:type owl:ObjectProperty;
 ex:composedOf rdf:type owl:ObjectProperty;
-	rdfs:comment "class must have ALL composedOf components to be condisdered an instance of the class";
+        rdf:subClassOf ex:Has;
+	rdfs:comment "class must have ALL composedOf components to be considered an instance of the class";
 
 ex:elementOf rdf:type owl:ObjectProperty;
 
 ex:elementOf owl:inverseOf ex:composedOf;
 ex:composedOf owl:inverseOf ex:elementOf;
 
-ex:hosted rdf:type owl:ObjectProperty;
+ex:hostedBy rdf:type owl:ObjectProperty;
     rdf:Domain ex:Source;
     rdf:Range ex:Content;
-    rdfs:comment "class object property is a business and legal type of entity";
+    rdfs:comment "class object property is a hosting relationship";
     .
 
-ex:created rdf:type owl:ObjectProperty;
+ex:createdBy rdf:type owl:ObjectProperty;
     rdf:Domain ex:Entity;
-    rdf:Range ex:Content;
-    rdfs:comment "class object property is a business and legal type of entity";
+    rdf:Range ex:Content, ex:HW, ex:SW, ex:Entity;
+    rdfs:comment "class object property is a creation relationship";
     .
 
-ex:owned rdf:type owl:ObjectProperty;
+ex:ownedBy rdf:type owl:ObjectProperty;
     rdf:Domain ex:Entity;
     rdf:Range ex:Source, ex:HW, ex:SW, ex:Content, ex:NGO;
-    rdfs:comment "class object property is a business and legal type of entity";
+    rdfs:comment "class object property is a owner relationship";
+    
+ex:managedBy rdf:type owl:ObjectProperty;
+    rdf:Domain ex:Entity;
+    rdf:Range ex:Source, ex:Entity, ex:Env, ex:Info;
+    rdfs:comment "class object property is a manager relationship";
+    .
+    
+
