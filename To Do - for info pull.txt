@@ -1,5 +1,5 @@
 To Do - for info pull (first iteration/Release):
--Create Kafka Systems Map
+-Create Kafka Systems Map - Next to do with kafka testing
 -Create example of graphdata that will be governed by ontology and knowledge graph - Done
 -Test auto docker creation
 -Test auto kafka config
@@ -11,11 +11,12 @@ To Do - for info pull (first iteration/Release):
 		-DataTrxfOntology - Done
 		-QualitativeRelsOntology - Done (in InfoSystemOntology)
 	-Make sure to include relationship rules - shacl files
+	-Check contingency alternative isn't needed (can use to replace composedOf in InforSystemOntology and other places, but will lose has taxonomy is composedOf is also removed)
 	-Double check syntax and proper spelling/naming convention
 	
 	
 	
--Collect possible parameters and connect them with ontologys in SKOS format
+-Collect possible parameters and connect them with ontologies in SKOS format
 -Verify Ontology labels fit in neo4j
 -Set up data cleaning and analysis pipelines format for automated deployment through simple graph commands - stretch goal for first release
 -Finish ontology connections to uppers
